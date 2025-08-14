@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X, Download } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "../../contexts/ThemeContext";
 const Navbar = () => {
@@ -34,25 +34,40 @@ const Navbar = () => {
 
         <div className="flex items-center gap-8">
           {/* Desktop Navigation Links  */}
-       <div className="hidden md:flex">
-           {["Home", "Skills", "Projects", "About", "Contact"].map(
-            (link, index) => (
-              <motion.button
-                key={index}
-                onClick={() => scrollToSection(link.toLowerCase())}
-                whileHover={{ y: -2 }}
-                className={`text-sm uppercase tracking-wider transition-colors
+          <div className="hidden md:flex gap-8">
+            {["Home", "Skills", "Projects", "About", "Contact"].map(
+              (link, index) => (
+                <motion.button
+                  key={index}
+                  onClick={() => scrollToSection(link.toLowerCase())}
+                  whileHover={{ y: -2 }}
+                  className={`text-sm uppercase tracking-wider cursor-pointer transition-colors
                           ${
                             isDarkMode
                               ? "text-gray-400 hover:text-white"
                               : "text-gray-600 hover:text-gray-900"
                           } duration-300`}
-              >
-                {link}
-              </motion.button>
-            )
-          )}
-       </div>
+                >
+                  {link}
+                </motion.button>
+              )
+            )}
+            {/* Download Resume Button for Desktop */}
+            <motion.a
+              href="/your_resume.pdf" // Path to your resume in the public folder
+              target="_blank" // Opens in a new tab
+              rel="noopener noreferrer" // Security best practice
+              whileHover={{ y: -2 }}
+              className={`text-sm uppercase tracking-wider cursor-pointer transition-colors
+                ${
+                  isDarkMode
+                    ? "text-gray-400 hover:text-white"
+                    : "text-gray-600 hover:text-gray-900"
+                } duration-300 flex items-center gap-1`}
+            >
+              <Download size={16} /> Resume
+            </motion.a>
+          </div>
 
           {/* Theme Toggler */}
           <motion.button
@@ -63,19 +78,23 @@ const Navbar = () => {
               isDarkMode
                 ? "text-gray-400 hover:text-white hover:bg-gray-800"
                 : "text-gray-600 hover:text-gray-900"
-            }  ${isDarkMode?"bg-gray-800":"bg-gray-200"}`}
+            }  ${isDarkMode ? "bg-gray-800" : "bg-gray-200"}`}
           >
             {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
           </motion.button>
-        </div>
 
-        {/* Hamburger Menu For Mobile */}
-        <motion.button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={`md:hidden p-2 rounded-full transition-colors ${isDarkMode? "text-gray-400 hover:text-white bg-gray-800" : "text-gray-600 hover:text-gray-900 bg-gray-200"} `}
-        >
-          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-        </motion.button>
+          {/* Hamburger Menu For Mobile */}
+          <motion.button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className={`md:hidden p-2 rounded-full transition-colors ${
+              isDarkMode
+                ? "text-gray-400 hover:text-white bg-gray-800"
+                : "text-gray-600 hover:text-gray-900 bg-gray-200"
+            } `}
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </motion.button>
+        </div>
       </div>
 
       {/* Mobile Navigation Menu */}
@@ -95,13 +114,34 @@ const Navbar = () => {
               (link, index) => (
                 <motion.button
                   key={index}
+                  onClick={() => scrollToSection(link.toLowerCase())}
                   whileHover={{ x: 5 }}
-                  className={`block w-full text-left py-2 text-sm uppercase tracking-wider transition-colors ${isDarkMode? "text-gray-400 hover:text-white" : "text-gray-600 hover:text-gray-900"} pl-6`}
+                  className={`block w-full text-left py-2 text-sm uppercase tracking-wider cursor-pointer transition-colors ${
+                    isDarkMode
+                      ? "text-gray-400 hover:text-white"
+                      : "text-gray-600 hover:text-gray-900"
+                  } pl-6`}
                 >
                   {link}
                 </motion.button>
               )
             )}
+
+            {/* Download Resume Button for Desktop */}
+            <motion.a
+              href="/your_resume.pdf" // Path to your resume in the public folder
+              target="_blank" // Opens in a new tab
+              rel="noopener noreferrer" // Security best practice
+              whileHover={{ y: -2 }}
+              className={`text-sm uppercase tracking-wider cursor-pointer transition-colors
+                ${
+                  isDarkMode
+                    ? "text-gray-400 hover:text-white"
+                    : "text-gray-600 hover:text-gray-900"
+                } duration-300 flex items-center gap-1 pt-2 pl-6 pb-4`}
+            >
+               Resume <Download size={16} />
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>
