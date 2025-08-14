@@ -45,7 +45,7 @@ const HeroSection = () => {
     <section
       id="home"
       
-      className={`w-full min-h-screen py-20 px-4 sm:px-6 lg:px-8 relative flex flex-col items-center justify-center md:flex-row md:justify-center md:gap-16
+      className={`w-full min-h-screen py-20 px-4 relative flex flex-col items-center justify-center md:flex-row md:justify-center md:gap-16
                  ${isDarkMode ? "bg-gray-950/80 text-gray-200" : "bg-gray-50/80 text-gray-600"}
                  transition-colors duration-300 min-h-[calc(100vh-6rem)] backdrop-blur-sm`}
     >

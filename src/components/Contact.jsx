@@ -53,7 +53,7 @@ const Contact = () => {
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
         variants={containerVariants}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+        className="max-w-7xl mx-auto px-4 w-full"
       >
         <motion.p variants={itemVariants} className="text-md uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2 text-center">
           Get In Touch
@@ -182,17 +182,7 @@ const Contact = () => {
         </div>
       </motion.div>
 
-      {/* Footer Section - from gettouch.png */}
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={itemVariants}
-        className={`w-full mt-20 py-10 text-center
-                   ${isDarkMode ? "bg-gray-900 text-gray-400" : "bg-gray-200 text-gray-700"}`}
-      >
-        
-      </motion.div>
+
 
       {/* Success Modal */}
       <AnimatePresence>

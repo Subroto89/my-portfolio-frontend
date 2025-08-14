@@ -72,7 +72,7 @@ const SkillSection = () => {
         My Expertise <span className={`block text-xl sm:text-2xl ${isDarkMode ? "text-gray-300" : "text-gray-700"} font-normal mt-2`}>Tools, Technologies & Concepts</span>
       </h2>
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="max-w-7xl mx-auto px-4  w-full">
         {Object.entries(categories).map(([categoryName, skillsInCategory], catIndex) => (
           <div key={categoryName} className="mb-16 last:mb-0">
             <motion.h3

@@ -102,7 +102,7 @@ const About = () => {
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
         variants={containerVariants}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="max-w-7xl mx-auto px-4"
       >
         <motion.p variants={itemVariants} className="text-md uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2 text-center">
           Get To Know Me

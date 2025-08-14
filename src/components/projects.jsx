@@ -1,68 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useTheme } from '../contexts/ThemeContext'; // Ensure this path is correct
-import { Github, ExternalLink } from 'lucide-react'; // Icons for GitHub and Live Demo
+import { useTheme } from '../contexts/ThemeContext.jsx'; // Verify this path: check if it's .jsx or .js
+import { Github, ExternalLink } from 'lucide-react';
 
-// Import project images
-import mediMart from '../assets/mediMart.png';
-import carRentals from '../assets/carRentals.png';
-import findRoommate from '../assets/findRoommate.png';
+// Import project data from the shared file
+// Verify this path: check if your data file is in src/data/projectsData.js
+import { projectsData } from '../data/projectsData.js';
 
 const Projects = () => {
   const { isDarkMode } = useTheme();
 
-  // Define your project data here, now including image paths
-  const projects = [
-    {
-      title: 'MediMart E-commerce',
-      description: 'A comprehensive e-commerce platform for medical supplies, featuring secure authentication, product browsing, cart management, and payment gateway integration.',
-      technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Redux', 'Stripe'],
-      liveLink: 'https://medi-mart-cure.web.app', // Replace with actual link
-      githubLink: 'https://github.com/Subroto89/multi-vendor-medicine-management', // Replace with actual link
-      image: mediMart,
-    },
-    {
-      title: 'Car Rentals Management',
-      description: 'An intuitive web application for managing car rental operations, including vehicle availability, booking, and user management. Designed for efficient fleet handling.',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase'],
-      liveLink: 'https://get-car-rentals.web.app/', // Replace with actual link
-      githubLink: 'https://github.com/Subroto89/car-rentals', // Replace with actual link
-      image: carRentals,
-    },
-    {
-      title: 'Find Roommate App',
-      description: 'A social application designed to help users find compatible roommates based on preferences, with features like user profiles, matching algorithms, and direct messaging.',
-      technologies: ['React', 'Node.js', 'Socket.IO', 'PostgreSQL'],
-      liveLink: 'https://find-roommate-6e2e8.web.app', // Replace with actual link
-      githubLink: 'https://github.com/Subroto89/find-roommate', // Replace with actual link
-      image: findRoommate,
-    },
-    {
-      title: 'Personal Blog Site',
-      description: 'A content management system for blogging with markdown support, comments, and admin dashboard for post management.',
-      technologies: ['Next.js', 'GraphQL', 'Strapi', 'Tailwind CSS'],
-      liveLink: '#',
-      githubLink: '#',
-      // Placeholder image for projects without specific provided images
-      image: 'https://placehold.co/600x350/000000/FFFFFF?text=Personal+Blog',
-    },
-    {
-      title: 'Weather Dashboard',
-      description: 'An interactive weather dashboard fetching real-time weather data from an external API, with location search and forecast display.',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'RESTful API'],
-      liveLink: '#',
-      githubLink: '#',
-      image: 'https://placehold.co/600x350/000000/FFFFFF?text=Weather+Dashboard',
-    },
-    {
-      title: 'Recipe Finder',
-      description: 'A web application that allows users to search for recipes based on ingredients and dietary preferences using an external API.',
-      technologies: ['React', 'Sass', 'Axios', 'External API'],
-      liveLink: '#',
-      githubLink: '#',
-      image: 'https://placehold.co/600x350/000000/FFFFFF?text=Recipe+Finder',
-    },
-  ];
+  // Use projectsData directly
+  const projects = projectsData;
 
   // Animation variants for project cards
   const cardVariants = {
@@ -90,32 +39,32 @@ const Projects = () => {
   };
 
   return (
-    <section 
-      id="projects" 
-      className={`w-full min-h-screen py-20 flex flex-col items-center justify-center 
-                 ${isDarkMode ? "bg-gray-950/80 text-gray-200" : "bg-gray-50/80 text-gray-600"} 
+    <section
+      id="projects"
+      className={`w-full min-h-screen py-20 flex flex-col items-center justify-center
+                 ${isDarkMode ? "bg-gray-950/80 text-gray-200" : "bg-gray-50/80 text-gray-600"}
                  transition-colors duration-300 backdrop-blur-sm`}
     >
       <h2 className="text-4xl sm:text-5xl font-extrabold mb-12 sm:mb-16 text-blue-600 dark:text-blue-400 text-center">
         My Creative Works <span className={`block text-xl sm:text-2xl ${isDarkMode ? "text-gray-300" : "text-gray-700"} font-normal mt-2`}>Showcasing my full-stack capabilities</span>
       </h2>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid 
+
+      <div className="max-w-7xl mx-auto px-4 grid
                       grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project, index) => (
           <motion.div
-            key={project.title}
+            key={project.id} // Changed key to project.id for better uniqueness
             variants={cardVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             custom={index}
-            whileHover="hover" // This handles the subtle scale-up for the entire card
-            className={`group relative flex flex-col rounded-xl shadow-lg overflow-hidden 
-                        ${isDarkMode 
-                          ? "bg-gradient-to-br from-gray-800 to-gray-900" 
-                          : "bg-gradient-to-br from-white to-gray-50"} 
-                        transform transition-all duration-300 ease-in-out cursor-pointer 
+            whileHover="hover"
+            className={`group relative flex flex-col rounded-xl shadow-lg overflow-hidden
+                        ${isDarkMode
+                          ? "bg-gradient-to-br from-gray-800 to-gray-900"
+                          : "bg-gradient-to-br from-white to-gray-50"}
+                        transform transition-all duration-300 ease-in-out cursor-pointer
                         border-b-4 ${isDarkMode ? "border-blue-700" : "border-blue-500"}`}
           >
             {/* Project Title */}
@@ -128,27 +77,27 @@ const Projects = () => {
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" // Image scales on parent card hover
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               {/* Overlay for buttons - appears on hover over THIS div (the image container) */}
               <motion.div
                 variants={imageOverlayVariants}
                 initial="hidden"
-                whileHover="visible" // This triggers the overlay animation when hovering over the image container
+                whileHover="visible"
                 className="absolute inset-0 flex items-center justify-center gap-4 rounded-b-xl
-                           bg-black/50 backdrop-blur-sm" // Changed to semi-transparent black with blur
+                           bg-black/50 backdrop-blur-sm"
               >
-                <a 
-                  href={project.liveLink} 
-                  target="_blank" 
+                <a
+                  href={project.liveLink}
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors duration-200 shadow-md"
                 >
                   <ExternalLink size={24} />
                 </a>
-                <a 
-                  href={project.githubLink} 
-                  target="_blank" 
+                <a
+                  href={project.githubLink}
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-gray-600 text-white rounded-full hover:bg-gray-700 transition-colors duration-200 shadow-md"
                 >
@@ -157,12 +106,21 @@ const Projects = () => {
               </motion.div>
             </div>
 
-            {/* Project Description (Technologies removed from here) */}
-            <div className="p-6 pt-2 flex-grow"> 
+            {/* Project Description and View Details Button */}
+            <div className="p-6 pt-2 flex flex-col justify-between flex-grow">
               <p className={`text-md ${isDarkMode ? "text-gray-300" : "text-gray-700"} mb-4`}>
                 {project.description}
               </p>
-              {/* Technology badges removed as requested */}
+              {/* View Details Button - Now right-aligned */}
+              <div className="text-right">
+                <a
+                  href={`/projects/${project.id}`} // This links to the ProjectDetailsPage
+                  className={`inline-block py-2 px-4 rounded-full font-semibold transition-colors duration-300
+                              ${isDarkMode ? "bg-blue-700 text-white hover:bg-blue-600" : "bg-blue-500 text-white hover:bg-blue-600"}`}
+                >
+                  View Details
+                </a>
+              </div>
             </div>
           </motion.div>
         ))}
