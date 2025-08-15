@@ -1,11 +1,11 @@
-import React, { useState } from 'react'; 
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from '../contexts/ThemeContext';
-import { MapPin, Mail, Phone, Github, Linkedin, Twitter, AtSign, Heart, CheckCircle } from 'lucide-react'; 
+import { useTheme } from '../contexts/ThemeContext.jsx'; 
+import { MapPin, Mail, Phone, Github, Linkedin, Twitter, AtSign, Heart, CheckCircle } from 'lucide-react';
 
 const Contact = () => {
   const { isDarkMode } = useTheme();
-  const [showSuccessModal, setShowSuccessModal] = useState(false); 
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -36,7 +36,7 @@ const Contact = () => {
   ];
 
   const handleSubmit = (e) => {
-    e.preventDefault(); 
+    e.preventDefault();
     setShowSuccessModal(true);
     e.target.reset();
   };
@@ -45,7 +45,7 @@ const Contact = () => {
     <section
       id="contact"
       className={`w-full min-h-screen py-20 flex flex-col items-center justify-center
-                 ${isDarkMode ? "bg-gray-950/80 text-gray-200" : "bg-gray-50/80 text-gray-600"}
+                 ${isDarkMode ? "bg-gray-900 text-gray-200" : "bg-gray-100 text-gray-600"}
                  transition-colors duration-300 backdrop-blur-sm`}
     >
       <motion.div
@@ -71,7 +71,7 @@ const Contact = () => {
                                                      ${isDarkMode ? "bg-gradient-to-br from-gray-800 to-gray-900" : "bg-gradient-to-br from-white to-gray-50"}
                                                      border-b-4 ${isDarkMode ? "border-blue-700" : "border-blue-500"}`}>
             <h3 className={`text-2xl font-bold mb-6 ${isDarkMode ? "text-white" : "text-gray-800"}`}>Send me a message</h3>
-            <form onSubmit={handleSubmit} className="space-y-6"> {/* Added onSubmit handler */}
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="sr-only">Your Name</label>
@@ -97,6 +97,18 @@ const Contact = () => {
                                focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200`}
                   />
                 </div>
+              </div>
+              <div>
+                <label htmlFor="phone" className="sr-only">Contact Number</label>
+                <input
+                  type="tel" 
+                  id="phone"
+                  name="phone"
+                  placeholder="Your Contact Number"
+                  className={`w-full p-3 rounded-md border
+                             ${isDarkMode ? "bg-gray-700 border-gray-600 text-gray-200" : "bg-gray-100 border-gray-300 text-gray-800"}
+                             focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200`}
+                />
               </div>
               <div>
                 <label htmlFor="message" className="sr-only">Your Message</label>
@@ -183,7 +195,6 @@ const Contact = () => {
       </motion.div>
 
 
-
       {/* Success Modal */}
       <AnimatePresence>
         {showSuccessModal && (
@@ -198,7 +209,7 @@ const Contact = () => {
             <div
               className={`p-8 rounded-lg shadow-xl text-center max-w-sm w-full
                          ${isDarkMode ? "bg-gray-800 text-gray-100" : "bg-white text-gray-800"}`}
-              onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal content
+              onClick={(e) => e.stopPropagation()} 
             >
               <CheckCircle size={64} className="text-green-500 mx-auto mb-4" />
               <h3 className="text-2xl font-bold mb-3">Message Sent!</h3>

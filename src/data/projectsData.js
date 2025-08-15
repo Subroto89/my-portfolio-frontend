@@ -21,7 +21,6 @@ export const projectsData = [
       'Developing a scalable architecture to support future feature expansions and increased user load.'
     ],
     improvements: [
-      'Add a comprehensive admin dashboard for enhanced order, product, and user management.',
       'Implement advanced search and filtering options, including faceted navigation, for improved product discovery.',
       'Integrate a recommendation engine to provide personalized product suggestions to users.',
       'Introduce real-time chat support for customers to enhance service and resolve queries quickly.'
@@ -45,7 +44,7 @@ export const projectsData = [
       'Integrate a map feature for vehicle pickup/drop-off locations with real-time availability updates.',
       'Add a robust notification system for booking confirmations, reminders, and status changes.',
       'Develop a comprehensive admin panel for efficient fleet management, user monitoring, and reporting.',
-      'Expand to include seamless payment processing and automated invoicing features.'
+      'Expand to include seamless SSL Commerce payment processing and automated invoicing features.'
     ],
   },
   {
@@ -57,16 +56,17 @@ export const projectsData = [
     githubLink: 'https://github.com/Subroto89/find-roommate',
     image: findRoommate,
     challenges: [
-      'Implementing real-time chat functionality with Socket.IO, ensuring low latency and reliable message delivery.',
-      'Developing a robust matching algorithm based on various user preferences and lifestyle choices for accurate pairing.',
+      'Liking a listing',
       'Handling user profile creation, image uploads, and comprehensive data validation to ensure data integrity.',
       'Securing user data and communications, especially for personal information shared within the platform.'
     ],
     improvements: [
+      'Developing a robust matching algorithm based on various user preferences and lifestyle choices for accurate pairing.',
       'Add video call functionality within the chat for more personal interactions between potential roommates.',
       'Integrate advanced search filters and preference matching capabilities to refine roommate searches.',
       'Implement a rating and review system for users to foster trust and accountability within the community.',
-      'Develop a comprehensive notification system for new matches, messages, and application updates.'
+      'Develop a comprehensive notification system for new matches, messages, and application updates.',
+      'Implementing real-time chat functionality with Socket.IO, ensuring low latency and reliable message delivery.'
     ],
   },
   {

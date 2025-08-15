@@ -19,7 +19,7 @@ const Navbar = () => {
     <div
       style={{ opacity: 1 }}
       className={`w-full fixed top-0 z-50 ${
-        isDarkMode ? "bg-gray-950/80" : "bg-gray-50/80"
+        isDarkMode ? "bg-gray-900" : "bg-gray-50/80"
       }  border-b ${
         isDarkMode ? "border-gray-800" : "border-gray-200"
       } text-gray-500 px-6 py-4 backdrop-blur-md`}
@@ -105,7 +105,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className={`md:hidden ${
-              isDarkMode ? "bg-gray-950/80" : "bg-gray-50/80"
+              isDarkMode ? "bg-gray-900" : "bg-gray-50/80"
             }          border ${
               isDarkMode ? "border-gray-800" : "border-gray-200"
             }  rounded-b-2xl mt-6 absolute top-11 left-0 w-full`}

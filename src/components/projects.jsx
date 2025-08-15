@@ -42,7 +42,7 @@ const Projects = () => {
     <section
       id="projects"
       className={`w-full min-h-screen py-20 flex flex-col items-center justify-center
-                 ${isDarkMode ? "bg-gray-950/80 text-gray-200" : "bg-gray-50/80 text-gray-600"}
+                 ${isDarkMode ? "bg-gray-900 text-gray-200" : "bg-gray-100 text-gray-600"}
                  transition-colors duration-300 backdrop-blur-sm`}
     >
       <h2 className="text-4xl sm:text-5xl font-extrabold mb-12 sm:mb-16 text-blue-600 dark:text-blue-400 text-center">
@@ -118,7 +118,7 @@ const Projects = () => {
                   className={`inline-block py-2 px-4 rounded-full font-semibold transition-colors duration-300
                               ${isDarkMode ? "bg-blue-700 text-white hover:bg-blue-600" : "bg-blue-500 text-white hover:bg-blue-600"}`}
                 >
-                  View Details
+                  View More
                 </a>
               </div>
             </div>

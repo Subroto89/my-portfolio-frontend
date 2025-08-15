@@ -24,7 +24,7 @@ const Footer = () => {
                     viewport={{ once: true, amount: 0.1 }}
                     variants={itemVariants}
                     className={`w-full py-10 text-center
-                               ${isDarkMode ? "bg-gray-900 text-gray-400" : "bg-gray-200 text-gray-700"}`}
+                               ${isDarkMode ? "bg-gray-900 text-gray-400" : "bg-gray-100 text-gray-700"}`}
                   >
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                       <motion.h3

@@ -94,7 +94,7 @@ const About = () => {
     <section
       id="about"
       className={`w-full min-h-screen py-20 flex flex-col items-center justify-center
-                 ${isDarkMode ? "bg-gray-950/80 text-gray-200" : "bg-gray-50/80 text-gray-600"}
+                 ${isDarkMode ? "bg-gray-900 text-gray-200" : "bg-gray-100 text-gray-600"}
                  transition-colors duration-300 backdrop-blur-sm`}
     >
       <motion.div
